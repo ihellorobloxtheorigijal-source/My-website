@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ CHANGE: Replace with your blog title -->
+  <title>Стёпин Майнкрафт Блог</title>
+
+  <!-- ============================================================
+       GOOGLE FONTS
+       We load two fonts:
+         - "Press Start 2P"  → pixel/retro style for headings
+         - "Nunito"          → friendly & readable for body text
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES  (easy-to-change colour palette)
+       To change the whole look, edit these values only.
+    ============================================================ */
+    :root {
+      --green-dark:   #2d6a2d;   /* dark grass green */
+      --green-mid:    #3a8c3a;   /* mid grass green  */
+      --green-light:  #5bb35b;   /* light leaf green */
+      --dirt-brown:   #8b5e3c;   /* dirt block brown */
+      --wood-tan:     #c49a3c;   /* wood/gold colour */
+      --sky-blue:     #87ceeb;   /* sky background   */
+      --night-blue:   #1a2a4a;   /* night sky colour */
+      --white:        #f5f5dc;   /* creamy white     */
+      --text-dark:    #1e1e1e;   /* main text colour */
+      --card-bg:      #ffffffcc; /* card background  */
+      --shadow:       rgba(0, 0, 0, 0.18);
+      --pixel-font:   'Press Start 2P', monospace;
+      --body-font:    'Nunito', sans-serif;
+    }
+
+    /* ============================================================
+       RESET & BASE STYLES
+       Remove default browser margins/padding and set box-sizing.
+    ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* smooth scroll when clicking nav links */
+    }
+
+    body {
+      font-family: var(--body-font);
+      background-color: var(--sky-blue);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden; /* hide horizontal scroll */
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+       Small helpers used throughout the page.
+    ============================================================ */
+
+    /* Centre a block of content with a max width */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Pixel-style divider made of repeating grass blocks */
+    .pixel-divider {
+      width: 100%;
+      height: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green-dark) 0px, var(--green-dark) 16px,
+        var(--green-mid)  16px, var(--green-mid)  32px
+      );
+    }
+
+    /* Button used across the page */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--green-dark);
+      color: var(--white);
+      font-family: var(--pixel-font);
+      font-size: 0.65rem;
+      text-decoration: none;
+      border: 3px solid var(--green-light);
+      cursor: pointer;
+      image-rendering: pixelated;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--green-mid);
+      transform: translateY(-2px);
+    }
+
+    /* Section heading style */
+    .section-title {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+      color: var(--green-dark);
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 0 var(--green-light);
+    }
+
+
+    /* ============================================================
+       NAVIGATION BAR
+       Sticky top bar with blog name and nav links.
+    ============================================================ -->
+    <!-- ✏️ CHANGE: Update nav brand name and links below -->
+    ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-dark);
+      border-bottom: 4px solid var(--green-mid);
+      padding: 14px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Blog brand / logo text */
+    .navbar-brand {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.55rem, 2vw, 0.85rem);
+      color: var(--wood-tan);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    /* Nav links container */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--pixel-font);
+      font-size: 0.55rem;
+      color: var(--white);
+      text-decoration: none;
+      padding: 6px 10px;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--wood-tan);
+      color: var(--wood-tan);
+    }
+
+
+    /* ============================================================
+       HERO SECTION
+       Full-screen welcome banner with animated clouds.
+    ============================================================ */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(180deg, #5b8dd9 0%, var(--sky-blue) 65%, var(--green-mid) 65%, var(--green-dark) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pixel cloud shapes (CSS-only, no images needed) */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 2px;
+      opacity: 0.85;
+      animation: floatCloud linear infinite;
+    }
+
+    /* Three clouds at different sizes & speeds */
+    .cloud-1 { width: 100px; height: 30px; top: 12%; animation-duration: 28s; left: -120px; }
+    .cloud-2 { width: 160px; height: 44px; top: 25%; animation-duration: 42s; left: -200px; animation-delay: -14s; }
+    .cloud-3 { width: 80px;  height: 24px; top: 8%;  animation-duration: 34s; left: -100px; animation-delay: -7s; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    /* Pixel sun in top-right corner */
+    .hero-sun {
+      position: absolute;
+      top: 30px;
+      right: 60px;
+      width: 64px;
+      height: 64px;
+      background: var(--wood-tan);
+      border: 4px solid #e5a000;
+      box-shadow: 0 0 0 8px #ffc94488;
+    }
+
+    /* ✏️ CHANGE: Replace with your name and tagline */
+    .hero-eyebrow {
+      font-family: var(--pixel-font);
+      font-size: 0.65rem;
+      color: var(--wood-tan);
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--pixel-font);
+      font-size: clamp(1.2rem, 5vw, 2.4rem);
+      color: var(--white);
+      text-shadow:
+        4px 4px 0 var(--green-dark),
+        -2px -2px 0 var(--green-dark);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      max-width: 750px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--white);
+      max-width: 560px;
+      margin-bottom: 36px;
+      font-weight: 600;
+    }
+
+    /* Row of Minecraft-coloured stat badges */
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .stat-badge {
+      background: var(--dirt-brown);
+      color: var(--white);
+      font-family: var(--pixel-font);
+      font-size: 0.55rem;
+      padding: 10px 18px;
+      border: 3px solid var(--wood-tan);
+      text-align: center;
+    }
+
+    .stat-badge span {
+      display: block;
+      font-family: var(--body-font);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--wood-tan);
+      margin-bottom: 4px;
+    }
+
+
+    /* ============================================================
+       ABOUT SECTION
+       Short "about me" block with a pixel avatar placeholder.
+    ============================================================ */
+    .about {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .about-inner {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* ✏️ CHANGE: Replace image URL below with your avatar/photo */
+    .about-avatar {
+      flex: 0 0 200px;
+      width: 200px;
+      height: 200px;
+      background: #ccc url('blob:https://www.image2url.com/e9769bd1-d28e-48ec-81da-31859ef2e242') center/cover no-repeat;
+      border: 6px solid var(--green-dark);
+      image-rendering: pixelated;
+    }
+
+    /* ✏️ HOW TO USE IMAGES:
+         1. Go to Google Images (or any site)
+         2. Right-click the image → "Copy image address"
+         3. Paste that URL inside url('  HERE  ') above
+    */
+
+    .about-text h2 {
+      font-family: var(--pixel-font);
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      color: var(--green-dark);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      max-width: 560px;
+    }
+
+    /* Favourite things list */
+    .fav-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fav-list li {
+      background: var(--green-light);
+      color: var(--white);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 2px;
+      font-size: 0.9rem;
+    }
+
+
+    /* ============================================================
+       BUILDS GALLERY SECTION
+       A grid of "build cards" — each card shows a screenshot
+       and a short description of a Minecraft build.
+    ============================================================ */
+    .builds {
+      padding: 80px 0;
+      background: #e8f4e8;
+    }
+
+    .builds-grid {
+      display: grid;
+      /* Responsive: auto-fill columns, minimum 260px wide */
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    /* Individual build card */
+    .build-card {
+      background: var(--card-bg);
+      border: 4px solid var(--green-dark);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .build-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px var(--shadow);
+    }
+
+    /* ✏️ HOW TO ADD YOUR IMAGE:
+         In the HTML below, find each .build-img div.
+         Change the style="background-image: url('...')" attribute
+         to point to your screenshot URL.
+         Example: style="background-image: url('https://i.imgur.com/abc123.jpg')"
+    */
+    .build-img {
+      width: 100%;
+      height: 180px;
+      background-color: #b0c4b1;
+      background-size: cover;
+      background-position: center;
+      image-rendering: pixelated;
+      position: relative;
+    }
+
+    /* Coloured label badge (e.g. "Выживание") */
+    .build-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--dirt-brown);
+      color: var(--white);
+      font-family: var(--pixel-font);
+      font-size: 0.5rem;
+      padding: 5px 10px;
+    }
+
+    .build-info {
+      padding: 18px;
+    }
+
+    .build-info h3 {
+      font-family: var(--pixel-font);
+      font-size: 0.65rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .build-info p {
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+
+    /* ============================================================
+       TIPS SECTION
+       A numbered list of beginner Minecraft tips.
+    ============================================================ */
+    .tips {
+      padding: 80px 0;
+      background: var(--night-blue);
+    }
+
+    .tips .section-title {
+      color: var(--wood-tan);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .tip-card {
+      background: rgba(255,255,255,0.07);
+      border: 3px solid var(--wood-tan);
+      padding: 28px 22px;
+      color: var(--white);
+      position: relative;
+    }
+
+    /* Big number label */
+    .tip-number {
+      font-family: var(--pixel-font);
+      font-size: 2rem;
+      color: var(--wood-tan);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .tip-card h3 {
+      font-family: var(--pixel-font);
+      font-size: 0.65rem;
+      margin-bottom: 12px;
+      color: var(--green-light);
+    }
+
+    .tip-card p {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: #d0e8d0;
+    }
+
+
+    /* ============================================================
+       DIARY / POSTS SECTION
+       Mini blog posts — like a diary of Minecraft adventures.
+    ============================================================ */
+    .diary {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .diary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Single diary entry */
+    .diary-entry {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    /* Date block on the left (like a calendar page) */
+    .diary-date {
+      flex: 0 0 90px;
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 14px 8px;
+      font-family: var(--pixel-font);
+      font-size: 0.6rem;
+      line-height: 1.8;
+      border: 3px solid var(--green-light);
+    }
+
+    .diary-date strong {
+      display: block;
+      font-size: 1.5rem;
+      font-family: var(--body-font);
+      font-weight: 800;
+      color: var(--wood-tan);
+    }
+
+    .diary-body {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .diary-body h3 {
+      font-family: var(--pixel-font);
+      font-size: 0.75rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .diary-body p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    /* ✏️ CHANGE: Optional image for a diary entry — add URL here */
+    .diary-img {
+      width: 100%;
+      max-width: 420px;
+      height: 200px;
+      background-color: #b0c4b1;
+      background-size: cover;
+      background-position: center;
+      border: 4px solid var(--green-dark);
+      margin-top: 14px;
+    }
+
+    /* Diary entry divider */
+    .diary-entry + .diary-entry {
+      padding-top: 40px;
+      border-top: 3px dashed var(--green-light);
+    }
+
+
+    /* ============================================================
+       MOBS SECTION
+       Fun cards for favourite Minecraft mobs/animals.
+    ============================================================ */
+    .mobs {
+      padding: 80px 0;
+      background: #e8f4e8;
+    }
+
+    .mobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+
+    .mob-card {
+      text-align: center;
+      background: var(--card-bg);
+      border: 4px solid var(--green-dark);
+      padding: 24px 16px 20px;
+      transition: transform 0.2s;
+    }
+
+    .mob-card:hover {
+      transform: scale(1.04);
+    }
+
+    /* ✏️ CHANGE: Replace the emoji with an image URL if you prefer.
+         To use an image instead of emoji, change the <div class="mob-emoji">
+         in the HTML to:
+         <img src="YOUR_URL_HERE" alt="mob name" style="width:80px;height:80px;">
+    */
+    .mob-emoji {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .mob-card h3 {
+      font-family: var(--pixel-font);
+      font-size: 0.58rem;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .mob-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Rating stars */
+    .mob-rating {
+      margin-top: 10px;
+      color: var(--wood-tan);
+      font-size: 1.1rem;
+    }
+
+
+    /* ============================================================
+       SCREENSHOTS SECTION  (Image Gallery)
+       ✏️ THIS IS WHERE YOU ADD YOUR OWN SCREENSHOT LINKS!
+       Replace each url('') with an image URL from the internet.
+    ============================================================ */
+    .screenshots {
+      padding: 80px 0;
+      background: var(--night-blue);
+    }
+
+    .screenshots .section-title {
+      color: var(--wood-tan);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* Instructions box (you can delete this after filling images) */
+    .image-instructions {
+      background: rgba(255,255,255,0.08);
+      border: 2px dashed var(--wood-tan);
+      color: #d0e8d0;
+      font-family: var(--pixel-font);
+      font-size: 0.55rem;
+      padding: 18px 22px;
+      margin-bottom: 36px;
+      line-height: 2;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    /* Individual screenshot frame */
+    .screenshot-frame {
+      aspect-ratio: 16 / 9;
+      background-color: #2a3a2a;
+      background-size: cover;
+      background-position: center;
+      border: 4px solid var(--green-mid);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .screenshot-frame:hover .screenshot-overlay {
+      opacity: 1;
+    }
+
+    .screenshot-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .screenshot-overlay h4 {
+      font-family: var(--pixel-font);
+      font-size: 0.6rem;
+      color: var(--wood-tan);
+      margin-bottom: 6px;
+    }
+
+    .screenshot-overlay p {
+      font-size: 0.88rem;
+    }
+
+
+    /* ============================================================
+       FOOTER
+       Simple bottom bar with credits.
+    ============================================================ */
+    .footer {
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 48px 20px;
+      border-top: 6px solid var(--green-light);
+    }
+
+    .footer-brand {
+      font-family: var(--pixel-font);
+      font-size: 0.75rem;
+      color: var(--wood-tan);
+      margin-bottom: 12px;
+    }
+
+    .footer p {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .footer a {
+      color: var(--wood-tan);
+    }
+
+    /* Pixel creeper face decoration in footer (CSS art) */
+    .creeper-face {
+      width: 64px;
+      height: 64px;
+      margin: 20px auto 0;
+      position: relative;
+      background: var(--green-light);
+      border: 4px solid #000;
+    }
+
+    .creeper-face::before,
+    .creeper-face::after {
+      content: '';
+      position: absolute;
+      background: #000;
+    }
+
+    /* Eyes */
+    .creeper-face::before {
+      width: 12px; height: 12px;
+      top: 14px; left: 10px;
+      box-shadow: 22px 0 0 #000;
+    }
+
+    /* Mouth */
+    .creeper-face::after {
+      width: 8px; height: 16px;
+      bottom: 10px; left: 22px;
+      box-shadow: -8px -8px 0 #000, 8px -8px 0 #000;
+    }
+
+
+    /* ============================================================
+       LIGHTBOX MODAL
+       Click a screenshot to see it full-screen.
+    ============================================================ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border: 5px solid var(--wood-tan);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      font-family: var(--pixel-font);
+      font-size: 1.1rem;
+      color: var(--white);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+
+    /* ============================================================
+       SCROLL-TO-TOP BUTTON
+    ============================================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      background: var(--green-dark);
+      color: var(--white);
+      border: 3px solid var(--green-light);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      font-family: var(--pixel-font);
+    }
+
+    .scroll-top.visible {
+      display: flex;
+    }
+
+
+    /* ============================================================
+       RESPONSIVE: mobile tweaks
+    ============================================================ */
+    @media (max-width: 640px) {
+      .about-avatar { flex: 0 0 140px; width: 140px; height: 140px; }
+      .diary-date   { flex: 0 0 70px; }
+      .hero-sun     { display: none; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+  ============================================================ -->
+  <!-- ✏️ CHANGE: Update the brand name and any link text you want -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="#" class="navbar-brand">⛏ Стёпин Блог</a>
+      <ul class="nav-links">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#builds">Постройки</a></li>
+        <li><a href="#tips">Советы</a></li>
+        <li><a href="#diary">Дневник</a></li>
+        <li><a href="#mobs">Мобы</a></li>
+        <li><a href="#screenshots">Скриншоты</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO / WELCOME SECTION
+  ============================================================ -->
+  <section class="hero" aria-labelledby="hero-heading">
+
+    <!-- CSS cloud decorations -->
+    <div class="cloud cloud-1" aria-hidden="true"></div>
+    <div class="cloud cloud-2" aria-hidden="true"></div>
+    <div class="cloud cloud-3" aria-hidden="true"></div>
+
+    <!-- CSS pixel sun -->
+    <div class="hero-sun" aria-hidden="true"></div>
+
+    <!-- ✏️ CHANGE: Your greeting / blog name / tagline -->
+    <p class="hero-eyebrow">Добро пожаловать на мой блог!</p>
+
+    <h1 class="hero-title" id="hero-heading">
+      Привет! Я Стёпа 👾<br>и я люблю Майнкрафт!
+    </h1>
+
+    <p class="hero-subtitle">
+      Здесь я показываю свои постройки, делюсь советами
+      и пишу о своих приключениях в мире кубиков.
+    </p>
+
+    <a href="#builds" class="btn">▶ Смотреть постройки</a>
+
+    <!-- ✏️ CHANGE: Update these numbers to your real stats -->
+    <div class="hero-stats" aria-label="Мои достижения">
+      <div class="stat-badge">
+        <span>200+</span>
+        Часов игры
+      </div>
+      <div class="stat-badge">
+        <span>47</span>
+        Построек
+      </div>
+      <div class="stat-badge">
+        <span>3</span>
+        Года в игре
+      </div>
+      <div class="stat-badge">
+        <span>12</span>
+        Мирей создано
+      </div>
+    </div>
+
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       ABOUT ME SECTION
+  ============================================================ -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <h2 class="section-title" id="about-heading">👤 Обо мне</h2>
+
+      <div class="about-inner">
+
+        <!-- ✏️ CHANGE: Replace the URL in style with your own photo/avatar URL.
+             To get a URL: right-click any image online → "Copy image address"
+             Then paste it here: url('PASTE HERE')  -->
+        <div
+          class="about-avatar"
+          role="img"
+          aria-label="Мой аватар"
+          style="background-image: url('data:image/jpeg;base64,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');"
+        ></div>
+
+        <div class="about-text">
+          <!-- ✏️ CHANGE: Write about yourself here! -->
+          <h2>Привет, я Стёпа!</h2>
+
+          <p>
+            Мне 12 лет и Майнкрафт — моя самая любимая игра на свете.
+            Я играю уже три года и начал с обычного выживания,
+            а теперь строю целые города!
+          </p>
+
+          <p>
+            На этом блоге я показываю свои лучшие постройки,
+            даю советы новичкам и рассказываю о своих приключениях.
+            Если ты тоже любишь майн — ты попал по адресу!
+          </p>
+
+          <!-- ✏️ CHANGE: Edit your favourite things list -->
+          <ul class="fav-list" aria-label="Мои любимые вещи в игре">
+            <li>🌲 Выживание</li>
+            <li>🏰 Строительство</li>
+            <li>⚔️ Данжи</li>
+            <li>🎨 Ресурс-паки</li>
+            <li>🤝 Мультиплеер</li>
+            <li>🔴 Редстоун</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       MY BUILDS SECTION
+       Add as many .build-card blocks as you want!
+  ============================================================ -->
+  <section class="builds" id="builds" aria-labelledby="builds-heading">
+    <div class="container">
+      <h2 class="section-title" id="builds-heading">🏗️ Мои постройки</h2>
+
+      <div class="builds-grid">
+
+        <!-- ─── Build Card 1 ───────────────────────────────────
+             ✏️ CHANGE: Replace the background-image URL, tag, title, and description
+        ─────────────────────────────────────────────────────── -->
+        <article class="build-card">
+          <div
+            class="build-img"
+            role="img"
+            aria-label="Деревянный дом"
+            style="background-image: url('https://i.redd.it/zr0zh4sw1f541.jpg');"
+          >
+            <span class="build-tag">Выживание</span>
+          </div>
+          <div class="build-info">
+            <h3>Мой первый дом</h3>
+            <p>
+              Это первый дом который я построил на выживании.
+              Он небольшой, но очень уютный. Внутри есть всё
+              нужное для начала игры!
+            </p>
+          </div>
+        </article>
+
+        <!-- ─── Build Card 2 ─────────────────────────────────── -->
+        <article class="build-card">
+          <div
+            class="build-img"
+            role="img"
+            aria-label="Замок"
+            style="background-image: url('https://i.ytimg.com/vi/UNQPaLnCb7I/sddefault.jpg');"
+          >
+            <span class="build-tag">Творческий</span>
+          </div>
+          <div class="build-info">
+            <h3>Средневековый замок</h3>
+            <p>
+              Строил его целых две недели в творческом режиме.
+              Четыре башни, подземелье и даже мост через ров!
+              Это моя самая большая постройка.
+            </p>
+          </div>
+        </article>
+
+        <!-- ─── Build Card 3 ─────────────────────────────────── -->
+        <article class="build-card">
+          <div
+            class="build-img"
+            role="img"
+            aria-label="Ферма"
+            style="background-image: url('https://preview.redd.it/semi-automated-redstone-farm-create-vanilla-v0-29oqcctjm9aa1.png?width=1920&format=png&auto=webp&s=5cb71ff188ebb3d7f6a876af7d6e34ee5d6ec47c');"
+          >
+            <span class="build-tag">Редстоун</span>
+          </div>
+          <div class="build-info">
+            <h3>Автоматическая ферма</h3>
+            <p>
+              Сам придумал схему редстоуна! Ферма собирает
+              пшеницу автоматически. Теперь у меня всегда
+              есть еда в выживании.
+            </p>
+          </div>
+        </article>
+
+        <!-- ─── Build Card 4 ─────────────────────────────────── -->
+        <article class="build-card">
+          <div
+            class="build-img"
+            role="img"
+            aria-label="Подземный город"
+            style="background-image: url('https://i.ytimg.com/vi/6hKFtoKP94s/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB0rGjA1S0x9zjG22ESqpZaoc83Wg');"
+          >
+            <span class="build-tag">Творческий</span>
+          </div>
+          <div class="build-info">
+            <h3>Подземный город</h3>
+            <p>
+              Вдохновился роликами на YouTube и построил
+              целый город под землёй. Там живут NPC и есть
+              своя система освещения.
+            </p>
+          </div>
+        </article>
+
+        <!-- ─── Build Card 5 ─────────────────────────────────── -->
+        <article class="build-card">
+          <div
+            class="build-img"
+            role="img"
+            aria-label="Маяк"
+            style="background-image: url('https://minecraft-inside.ru/uploads/files/2025-01/thumb/2025-01-29_12.30.37.png');"
+          >
+            <span class="build-tag">Выживание</span>
+          </div>
+          <div class="build-info">
+            <h3>Маяк на острове</h3>
+            <p>
+              Нашёл красивый остров и построил на нём маяк.
+              Теперь он служит ориентиром и светит ночью —
+              очень помогает не заблудиться на море.
+            </p>
+          </div>
+        </article>
+
+        <!-- ─── Build Card 6 ─────────────────────────────────── -->
+        <article class="build-card">
+          <div
+            class="build-img"
+            role="img"
+            aria-label="Деревня"
+            style="background-image: url('https://i.redd.it/a2td15tvnc8d1.png');"
+          >
+            <span class="build-tag">Мультиплеер</span>
+          </div>
+          <div class="build-info">
+            <h3>Наша деревня с другом</h3>
+            <p>
+              Строили с другом Мишей вместе три дня.
+              У каждого свой дом, общая ферма и рынок
+              в центре деревни. Лучшее что мы создали!
+            </p>
+          </div>
+        </article>
+
+      </div><!-- /builds-grid -->
+    </div>
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       TIPS FOR BEGINNERS SECTION
+  ============================================================ -->
+  <section class="tips" id="tips" aria-labelledby="tips-heading">
+    <div class="container">
+      <h2 class="section-title" id="tips-heading">💡 Советы новичкам</h2>
+
+      <div class="tips-grid">
+
+        <!-- ✏️ CHANGE: Edit tips, titles, and numbers as you like -->
+
+        <div class="tip-card">
+          <span class="tip-number">01</span>
+          <h3>Первая ночь</h3>
+          <p>
+            Никогда не встречай первую ночь под открытым небом!
+            Сразу копай землю и делай временное укрытие из блоков.
+            Уже на рассвете можешь строить нормальный дом.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <span class="tip-number">02</span>
+          <h3>Инструменты</h3>
+          <p>
+            Сначала дерево → потом камень → потом железо → золото → алмаз.
+            Не тратить алмазы на лопату — только на меч, кирку и броню.
+            Золотые инструменты быстрые, но ломаются моментально!
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <span class="tip-number">03</span>
+          <h3>Еда и голод</h3>
+          <p>
+            Следи за шкалой голода! Когда она опустеет —
+            не будет регенерации здоровья.
+            Лучшая еда: стейк или варёная свинина.
+            Заведи ферму как можно раньше.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <span class="tip-number">04</span>
+          <h3>Не потеряйся!</h3>
+          <p>
+            Всегда записывай координаты своего дома (F3 на Java).
+            Поставь факелы по дороге от дома.
+            Ещё лучше — сделай компас или карту.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <span class="tip-number">05</span>
+          <h3>Шахта и руды</h3>
+          <p>
+            Копай на уровне Y=11 для алмазов (старые версии)
+            или Y=-58 для новых версий 1.18+.
+            Никогда не копай прямо вниз — можешь упасть в лаву!
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <span class="tip-number">06</span>
+          <h3>Зачарования</h3>
+          <p>
+            Когда найдёшь алмазы — сначала построй стол зачарований.
+            Окружи его книжными полками.
+            Зачарование «Удача III» на кирку даёт намного больше ресурсов!
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       DIARY / ADVENTURE LOG SECTION
+  ============================================================ -->
+  <section class="diary" id="diary" aria-labelledby="diary-heading">
+    <div class="container">
+      <h2 class="section-title" id="diary-heading">📖 Мой игровой дневник</h2>
+
+      <div class="diary-list">
+
+        <!-- ─── Diary Entry 1 ───────────────────────────────────
+             ✏️ CHANGE: Date, title, story text, and optional image URL
+        ─────────────────────────────────────────────────────── -->
+        <article class="diary-entry">
+          <div class="diary-date" aria-label="Дата: 5 июня">
+            <strong>05</strong>
+            ИЮН<br>2025
+          </div>
+          <div class="diary-body">
+            <h3>Нашёл алмазы впервые!</h3>
+            <p>
+              Сегодня был лучший день в майне за всё время!
+              Копал уже третий час и уже почти сдался...
+              И тут — БАМ! Целых 8 алмазов рядом с лавой!
+              Чуть не упал от радости.
+            </p>
+            <p>
+              Сразу сделал алмазный меч и кирку. Теперь чувствую
+              себя настоящим победителем. Скоро пойду в Незер!
+            </p>
+            <!-- ✏️ CHANGE: Paste your screenshot URL below -->
+            <div
+              class="diary-img"
+              role="img"
+              aria-label="Скриншот с алмазами"
+              style="background-image: url('https://images.surferseo.art/2429a96e-557a-4e3a-a9cd-1b768da15fcb.png');"
+            ></div>
+          </div>
+        </article>
+
+        <!-- ─── Diary Entry 2 ─────────────────────────────────── -->
+        <article class="diary-entry">
+          <div class="diary-date" aria-label="Дата: 18 мая">
+            <strong>18</strong>
+            МАЙ<br>2025
+          </div>
+          <div class="diary-body">
+            <h3>Первый поход в Незер</h3>
+            <p>
+              Наконец собрал 10 обсидианов и построил портал.
+              Незер оказался страшнее чем я думал — сразу же
+              появились три пиглина и я еле убежал!
+            </p>
+            <p>
+              Зато нашёл Незеровую крепость и теперь знаю
+              где искать незеровые стержни для зелий.
+              Следующий раз пойду в золотой броне!
+            </p>
+          </div>
+        </article>
+
+        <!-- ─── Diary Entry 3 ─────────────────────────────────── -->
+        <article class="diary-entry">
+          <div class="diary-date" aria-label="Дата: 2 мая">
+            <strong>02</strong>
+            МАЙ<br>2025
+          </div>
+          <div class="diary-body">
+            <h3>Построил деревню с Мишей</h3>
+            <p>
+              Мы с другом играли весь выходной и построили
+              целую деревню! Я делал дома, а Миша занимался
+              фермами и освещением. Получилось круто!
+            </p>
+            <p>
+              Ещё поставили железного голема охранять деревню.
+              Теперь ни одна зомби не пройдёт ночью.
+            </p>
+            <div
+              class="diary-img"
+              role="img"
+              aria-label="Наша деревня с другом"
+              style="background-image: url('https://i.ytimg.com/vi/w6zbp1Fvl44/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCwZrWGHT3Gs6_AXv9xPvF1EMNoHg');"
+            ></div>
+          </div>
+        </article>
+
+      </div><!-- /diary-list -->
+    </div>
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       FAVOURITE MOBS SECTION
+  ============================================================ -->
+  <section class="mobs" id="mobs" aria-labelledby="mobs-heading">
+    <div class="container">
+      <h2 class="section-title" id="mobs-heading">🐾 Мои любимые мобы</h2>
+
+      <div class="mobs-grid">
+
+        <!-- ✏️ CHANGE: Edit mob name, description, rating, and emoji
+             Or replace .mob-emoji with an <img> tag for a real picture -->
+
+        <div class="mob-card">
+          <span class="mob-emoji" aria-hidden="true">🐺</span>
+          <h3>Волк</h3>
+          <p>Лучший питомец! Всегда рядом и защищает от монстров.</p>
+          <div class="mob-rating" aria-label="5 из 5 звёзд">★★★★★</div>
+        </div>
+
+        <div class="mob-card">
+          <span class="mob-emoji" aria-hidden="true">💚</span>
+          <h3>Крипер</h3>
+          <p>Страшный, но любимый! Без него майн был бы не майном.</p>
+          <div class="mob-rating" aria-label="4 из 5 звёзд">★★★★☆</div>
+        </div>
+
+        <div class="mob-card">
+          <span class="mob-emoji" aria-hidden="true">🐠</span>
+          <h3>Аксолотль</h3>
+          <p>Самый милый моб в игре! Помогает под водой биться с врагами.</p>
+          <div class="mob-rating" aria-label="5 из 5 звёзд">★★★★★</div>
+        </div>
+
+        <div class="mob-card">
+          <span class="mob-emoji" aria-hidden="true">🦊</span>
+          <h3>Лиса</h3>
+          <p>Очень хитрая и красивая. Люблю наблюдать как она ворует еду!</p>
+          <div class="mob-rating" aria-label="4 из 5 звёзд">★★★★☆</div>
+        </div>
+
+        <div class="mob-card">
+          <span class="mob-emoji" aria-hidden="true">🐉</span>
+          <h3>Дракон Края</h3>
+          <p>Финальный босс! Победить его было моим главным достижением.</p>
+          <div class="mob-rating" aria-label="5 из 5 звёзд">★★★★★</div>
+        </div>
+
+        <div class="mob-card">
+          <span class="mob-emoji" aria-hidden="true">🐸</span>
+          <h3>Лягушка</h3>
+          <p>Новый моб из обновления 1.19. Прыгает смешно и ест слизней!</p>
+          <div class="mob-rating" aria-label="4 из 5 звёзд">★★★★☆</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       SCREENSHOTS GALLERY SECTION
+       ✏️ HOW TO ADD YOUR SCREENSHOTS:
+         1. Find any Minecraft screenshot you like online
+         2. Right-click the image → "Copy image address" (or "Copy link")
+         3. Paste the URL inside  style="background-image: url('PASTE HERE')"
+         4. Update the title and description text too
+  ============================================================ -->
+  <section class="screenshots" id="screenshots" aria-labelledby="screenshots-heading">
+    <div class="container">
+      <h2 class="section-title" id="screenshots-heading">📸 Мои скриншоты</h2>
+
+      <!-- Instruction box — delete this div after you've added all images! -->
+      <div class="image-instructions" role="note">
+        📌 КАК ДОБАВИТЬ СВОИ КАРТИНКИ:<br>
+        1. Найди любое изображение в интернете<br>
+        2. Нажми правую кнопку мыши → «Копировать адрес изображения»<br>
+        3. В коде ниже найди нужный .screenshot-frame<br>
+        4. Вставь ссылку внутрь  url(' СЮДА ')<br>
+        5. Также измени title и описание в .screenshot-overlay
+      </div>
+
+      <div class="screenshots-grid">
+
+        <!-- ─── Screenshot 1 ─────────────────────────────────────
+             ✏️ CHANGE: Replace the URL, title, and description
+        ──────────────────────────────────────────────────────── -->
+        <div
+          class="screenshot-frame"
+          role="img"
+          aria-label="Рассвет над горами"
+          style="background-image: url('https://justabout.s3.eu-central-1.amazonaws.com/thread/jamc_bounty_screenshot_contest_sunsets_5e20557062.jpg');"
+          data-title="Рассвет над горами"
+          data-src="https://justabout.s3.eu-central-1.amazonaws.com/thread/jamc_bounty_screenshot_contest_sunsets_5e20557062.jpg"
+          tabindex="0"
+        >
+          <div class="screenshot-overlay">
+            <h4>Рассвет над горами</h4>
+            <p>Один из самых красивых рассветов что я видел в майне</p>
+          </div>
+        </div>
+
+        <!-- ─── Screenshot 2 ──────────────────────────────────── -->
+        <div
+          class="screenshot-frame"
+          role="img"
+          aria-label="Мой замок ночью"
+          style="background-image: url('https://preview.redd.it/minecraft-1-19-fantasy-castle-v0-krf81x3kckf91.png?width=640&crop=smart&auto=webp&s=58443c1987fd1ebc5984e1d5f1ef6c82c12f1013');"
+          data-title="Замок ночью"
+          data-src="https://preview.redd.it/minecraft-1-19-fantasy-castle-v0-krf81x3kckf91.png?width=640&crop=smart&auto=webp&s=58443c1987fd1ebc5984e1d5f1ef6c82c12f1013"
+          tabindex="0"
+        >
+          <div class="screenshot-overlay">
+            <h4>Замок ночью</h4>
+            <p>Замок ночью выглядит очень круто с факелами</p>
+          </div>
+        </div>
+
+        <!-- ─── Screenshot 3 ──────────────────────────────────── -->
+        <div
+          class="screenshot-frame"
+          role="img"
+          aria-label="Подводный мир"
+          style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ29Vbvkpi5FedFlOcUDxZ5LLjGEFyt72V9Yg&s');"
+          data-title="Подводное приключение"
+          data-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ29Vbvkpi5FedFlOcUDxZ5LLjGEFyt72V9Yg&s"
+          tabindex="0"
+        >
+          <div class="screenshot-overlay">
+            <h4>Подводное приключение</h4>
+            <p>Нашёл подводный храм — внутри было много охранников!</p>
+          </div>
+        </div>
+
+        <!-- ─── Screenshot 4 ──────────────────────────────────── -->
+        <div
+          class="screenshot-frame"
+          role="img"
+          aria-label="Незер — опасный мир"
+          style="background-image: url('https://minecraft.wiki/images/thumb/The_Nether.png/1200px-The_Nether.png?92e82');"
+          data-title="Незер"
+          data-src="https://minecraft.wiki/images/thumb/The_Nether.png/1200px-The_Nether.png?92e82"
+          tabindex="0"
+        >
+          <div class="screenshot-overlay">
+            <h4>Незер — опасный мир</h4>
+            <p>Здесь живут пиглины и базальтовые гиганты. Очень страшно!</p>
+          </div>
+        </div>
+
+        <!-- ─── Screenshot 5 ──────────────────────────────────── -->
+        <div
+          class="screenshot-frame"
+          role="img"
+          aria-label="Деревня жителей"
+          style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEgL8EqtZM3qxaYMsbUaSF1hAqTTyT86fsw&s');"
+          data-title="Деревня жителей"
+          data-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEgL8EqtZM3qxaYMsbUaSF1hAqTTyT86fsw&s"
+          tabindex="0"
+        >
+          <div class="screenshot-overlay">
+            <h4>Деревня жителей</h4>
+            <p>Нашёл большую деревню и торгую с местными жителями</p>
+          </div>
+        </div>
+
+        <!-- ─── Screenshot 6 ──────────────────────────────────── -->
+        <div
+          class="screenshot-frame"
+          role="img"
+          aria-label="Конец света — финальный босс"
+          style="background-image: url('https://i.ytimg.com/vi/Zcq_1s4knsY/maxresdefault.jpg');"
+          data-title="Конец света"
+          data-src="https://i.ytimg.com/vi/Zcq_1s4knsY/maxresdefault.jpg"
+          tabindex="0"
+        >
+          <div class="screenshot-overlay">
+            <h4>Конец света</h4>
+            <p>Победил дракона! Это было мое лучшее достижение!</p>
+          </div>
+        </div>
+
+      </div><!-- /screenshots-grid -->
+    </div>
+  </section>
+
+  <div class="pixel-divider" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <!-- ✏️ CHANGE: Update name and year -->
+  <footer class="footer">
+    <p class="footer-brand">⛏ Стёпин Майнкрафт Блог</p>
+    <p>Сделан с ❤️ и кучей алмазов</p>
+    <p>© 2025 Стёпа · Все постройки мои собственные</p>
+    <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.6;">
+      Этот сайт — шаблон. Меняй текст, картинки и цвета как хочешь!
+    </p>
+
+    <!-- CSS pixel creeper face decoration -->
+    <div class="creeper-face" aria-hidden="true" title="Creeper"></div>
+  </footer>
+
+
+  <!-- ============================================================
+       LIGHTBOX MODAL
+       Opens when you click a screenshot.
+  ============================================================ -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Просмотр скриншота"
+  >
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
+    <img id="lightboxImg" src="" alt="Скриншот в полном размере" />
+  </div>
+
+
+  <!-- ============================================================
+       SCROLL TO TOP BUTTON
+  ============================================================ -->
+  <button
+    class="scroll-top"
+    id="scrollTopBtn"
+    aria-label="Прокрутить вверх"
+    title="Наверх"
+  >▲</button>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       All interactivity in one place:
+         1. Lightbox (click screenshot → full view)
+         2. Scroll-to-top button
+         3. Keyboard accessibility for lightbox
+  ============================================================ -->
+  <script>
+    // ─────────────────────────────────────────────────────────────
+    // 1. LIGHTBOX
+    //    Click any .screenshot-frame to open the lightbox modal.
+    // ─────────────────────────────────────────────────────────────
+
+    const lightbox      = document.getElementById('lightbox');
+    const lightboxImg   = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    // Get all screenshot frames on the page
+    const frames = document.querySelectorAll('.screenshot-frame');
+
+    // Loop through each frame and add a click listener
+    frames.forEach(function(frame) {
+      frame.addEventListener('click', function() {
+        // Read the image URL and title stored in data-* attributes
+        var imgSrc   = frame.dataset.src;
+        var imgTitle = frame.dataset.title || 'Скриншот';
+
+        // Set the lightbox image and open it
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = imgTitle;
+        lightbox.classList.add('open');
+        lightboxClose.focus(); // move keyboard focus into modal
+      });
+
+      // Also open with the Enter key (keyboard accessibility)
+      frame.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          frame.click();
+        }
+      });
+    });
+
+    // Close the lightbox when the ✕ button is clicked
+    lightboxClose.addEventListener('click', function() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = ''; // clear image to save memory
+    });
+
+    // Close the lightbox when clicking the dark background
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+    });
+
+    // Close the lightbox with the Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+    });
+
+
+    // ─────────────────────────────────────────────────────────────
+    // 2. SCROLL-TO-TOP BUTTON
+    //    Shows after scrolling down 300px. Hides at the top.
+    // ─────────────────────────────────────────────────────────────
+
+    var scrollBtn = document.getElementById('scrollTopBtn');
+
+    // Watch the scroll position
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');    // show button
+      } else {
+        scrollBtn.classList.remove('visible'); // hide button
+      }
+    });
+
+    // Scroll smoothly to the top when button is clicked
+    scrollBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+
+    // ─────────────────────────────────────────────────────────────
+    // 3. CARD ENTRANCE ANIMATION
+    //    Each card fades in when it enters the viewport.
+    //    Uses the IntersectionObserver API (modern browsers).
+    // ─────────────────────────────────────────────────────────────
+
+    // Set all animatable elements to start invisible
+    var animatedCards = document.querySelectorAll(
+      '.build-card, .tip-card, .mob-card, .diary-entry, .screenshot-frame'
+    );
+
+    animatedCards.forEach(function(card) {
+      card.style.opacity  = '0';
+      card.style.transform = 'translateY(24px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    });
+
+    // Create an observer that triggers when an element is 10% visible
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity  = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target); // stop watching once visible
+        }
+      });
+    }, { threshold: 0.1 });
+
+    // Tell the observer to watch each card
+    animatedCards.forEach(function(card) {
+      observer.observe(card);
+    });
+
+  </script>
+
+</body>
+</html>
